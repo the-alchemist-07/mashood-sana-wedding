@@ -202,7 +202,7 @@ body.toolbar-stuck .nav__find { opacity: 0; transform: scale(0.9); pointer-event
 .hero__meta { position: absolute; left: var(--pad); bottom: 7vh; max-width: 34ch; opacity: calc(1 - var(--p) * 3); }
 .hero__meta .arabic { font-size: clamp(17px, 1.6vw, 22px); }
 .hero__over { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; color: var(--paper); opacity: clamp(0, calc((var(--p) - 0.62) * 4), 1); transform: translateY(calc((1 - var(--p)) * 40px)); pointer-events: none; }
-.hero__over-title { margin: 8px 0 0; font-family: var(--serif); font-style: italic; font-weight: 300; font-size: clamp(54px, 10vw, 160px); line-height: 1; }
+.hero__over-title { margin: 0; font-family: var(--serif); font-style: italic; font-weight: 300; font-size: clamp(54px, 10vw, 160px); line-height: 1; }
 .scrollcue { position: absolute; right: var(--pad); bottom: 7vh; display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted); opacity: calc(1 - var(--p) * 4); writing-mode: vertical-rl; }
 .scrollcue i { width: 1px; height: 64px; background: var(--line); position: relative; overflow: hidden; }
 .scrollcue i::after { content: ""; position: absolute; left: 0; top: -40%; width: 1px; height: 40%; background: var(--ink); animation: drip 2.2s var(--ease-io) infinite; }

@@ -91,8 +91,18 @@ async function processOne(id, buf, ordinal) {
   }
 }
 
+// index.json is the resumable master copy; the site loads two lighter files:
+// meta.json (size + colour, needed for layout) and faces.json (lazy, Find Me only).
 function save() {
   fs.writeFileSync(OUT, JSON.stringify(index));
+  const meta = {}, faces = {};
+  for (const [id, it] of Object.entries(index.items)) {
+    // [width, height, colour, face count, tallest face (per-mille of photo height)]
+    meta[id] = [it.w, it.h, it.c, it.f.length, it.f.reduce((m, f) => Math.max(m, f[3]), 0)];
+    if (it.f.length) faces[id] = it.f;
+  }
+  fs.writeFileSync(path.join(ROOT, 'data/meta.json'), JSON.stringify(meta));
+  fs.writeFileSync(path.join(ROOT, 'data/faces.json'), JSON.stringify({ v: 1, q: index.q, faces }));
 }
 
 async function main() {

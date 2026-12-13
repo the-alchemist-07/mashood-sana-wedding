@@ -1,0 +1,2 @@
+processed=1250 failed=0 faces=6990 indexed=1250/1250
+2026-12-13T18:29:26.239Z

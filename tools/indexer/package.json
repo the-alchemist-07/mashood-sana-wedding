@@ -1,0 +1,10 @@
+{
+  "name": "wedding-face-indexer",
+  "private": true,
+  "type": "module",
+  "description": "Builds data/index.json (photo sizes, colours and face descriptors) for the gallery's Find Me feature.",
+  "dependencies": {
+    "@tensorflow/tfjs-node": "^4.22.0",
+    "@vladmandic/face-api": "^1.7.15"
+  }
+}
